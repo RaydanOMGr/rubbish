@@ -11,7 +11,7 @@ To me implementing a stack as a linked structure seemed slightly inefficient at 
 
 I thought implementing it as an array backed structure wouldn't cause significant loss of performance while helping allocation rates and cache hits
 
-So I transformed the Stack into an interface at [`src/main/java/stack/Stack.java`](src/main/java/stack/Stack.java), implemented it as an ArrayStack and a LinkedStack, wrote test to ensure their behaviour matches and that they work correctly and started with the benchmarks
+So I transformed the Stack into an interface at [`src/main/java/stack/Stack.java`](src/main/java/stack/Stack.java), implemented it as an ArrayStack and a LinkedStack, wrote tests to ensure their behaviour matches and that they work correctly and started with the benchmarks
 
 ## Results
 Initially, the ArrayStack implementation has shown to be slower in all regards:
