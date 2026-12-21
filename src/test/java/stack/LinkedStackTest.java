@@ -1,5 +1,4 @@
-import stack.LinkedStack;
-import stack.Stack;
+package stack;
 
 class LinkedStackTest extends StackTest {
     @Override

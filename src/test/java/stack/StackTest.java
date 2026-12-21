@@ -1,5 +1,6 @@
+package stack;
+
 import org.junit.jupiter.api.Test;
-import stack.Stack;
 
 import static org.junit.jupiter.api.Assertions.*;
 
