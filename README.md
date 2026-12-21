@@ -26,3 +26,11 @@ This is likely related to ArrayStack having to allocate significantly fewer obje
 
 Verdict: for long-lasting operations in which the stack is not a hot spot, the linked implementation is better; for short bursts or memory constrained scenarios the array-backed implementation may perform better, especially if preallocated with sufficient capacity
 
+## Environment
+All the benchmarks were performed on my desktop PC with:
+- CPU: AMD Ryzen 9 7900 (12 cores, 24 threads)
+- RAM: 32GB DDR5 (running at 4800 MT/s, 2x16GB)
+- OS: Linux archlinux 6.18.68-2-lts #1 SMP PREEMPT_DYNAMIC Mon, 14 Dec 2026 17:35:46 +0000 x86_64 GNU/Linux
+- JDK: openjdk version "25.0.5.1" 2026-11-17<br>
+  OpenJDK Runtime Environment (build 25.0.5.1)<br>
+  OpenJDK 64-Bit Server VM (build 25.0.5.1, mixed mode, sharing)
