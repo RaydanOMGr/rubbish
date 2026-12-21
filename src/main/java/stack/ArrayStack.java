@@ -10,7 +10,7 @@ public class ArrayStack<ContentType> implements Stack<ContentType>
 
     private ContentType[] stack;
     private int size = 0;
-    private int index = -1;
+//    private int index = -1;
 
     /**
      * Ein leerer Stapel wird erzeugt. Objekte, die in diesem Stapel verwaltet
@@ -38,9 +38,9 @@ public class ArrayStack<ContentType> implements Stack<ContentType>
             this.stack = Arrays.copyOf(this.stack, stack.length * 2);
         }
 
-//        this.stack[this.size] = pContent;
-        UnsafeUtils.setArrayEl(this.stack, this.size, pContent);
-        this.index = this.size;
+        this.stack[this.size] = pContent;
+//        UnsafeUtils.setArrayEl(this.stack, this.size, pContent);
+//        this.index = this.size;
         this.size = newSize;
     }
 
@@ -50,9 +50,9 @@ public class ArrayStack<ContentType> implements Stack<ContentType>
         if(this.isEmpty()) return;
         int newSize = size - 1;
 
-//        this.stack[newSize] = null;
-        UnsafeUtils.setArrayEl(this.stack, newSize, null);
-        this.index = newSize - 1;
+        this.stack[newSize] = null;
+//        UnsafeUtils.setArrayEl(this.stack, newSize, null);
+//        this.index = newSize - 1;
         this.size = newSize;
     }
 
@@ -61,7 +61,8 @@ public class ArrayStack<ContentType> implements Stack<ContentType>
     {
 //        return this.index < 0 ? null : UnsafeUtils.getArrayEl(this.stack, this.index);
         final ContentType[] stack = this.stack;
-        final int i = this.index;
+//        final int i = this.index;
+        final int i = this.size - 1;
         return i < 0 || i >= stack.length ? null : stack[i];
     }
 
@@ -74,6 +75,7 @@ public class ArrayStack<ContentType> implements Stack<ContentType>
 
     public void trimToSize()
     {
+        // FIXME: incorrect usage of highestOneBit
         int newCapacity = Math.max(DEFAULT_CAPACITY, Integer.highestOneBit(this.size));
         this.stack = Arrays.copyOf(this.stack, newCapacity);
     }
