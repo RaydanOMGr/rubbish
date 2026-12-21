@@ -1,16 +1,11 @@
-package benchmarks;
+package benchmarks.micro;
 
 import org.openjdk.jmh.annotations.*;
-import stack.ArrayStack;
-import stack.LinkedStack;
-import stack.Stack;
 import unsafe.IUnsafeUtils;
 import unsafe.UnsafeUtils;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Supplier;
 
 @State(Scope.Thread)

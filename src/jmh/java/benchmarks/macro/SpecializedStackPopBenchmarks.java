@@ -1,30 +1,18 @@
-package benchmarks;
+package benchmarks.macro;
 
 import org.openjdk.jmh.annotations.*;
-import stack.ArrayStack;
-import stack.LinkedStack;
 import stack.Stack;
 
-import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Supplier;
 
 @State(Scope.Thread)
-public class SpecializedStackPopBenchmarks {
-    private static final Map<String, Supplier<Stack<Integer>>> FACTORIES = Map.of(
-            "LinkedStack", LinkedStack::new,
-            "ArrayStack", ArrayStack::new
-    );
-
-    @Param({ "LinkedStack", "ArrayStack" })
-    private String newStackFactory;
-
+public class SpecializedStackPopBenchmarks extends StackBenchmarks {
     private Stack<Integer> intStack;
     private int ops = 0;
 
     @Setup
     public void setup() {
-        this.intStack = FACTORIES.get(newStackFactory).get();
+        this.intStack = INT_STACK_FACTORIES.get(implementation).get();
     }
 
     @Benchmark
