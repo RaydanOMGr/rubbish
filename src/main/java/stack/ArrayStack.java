@@ -50,7 +50,7 @@ public class ArrayStack<ContentType> implements Stack<ContentType>
         if(this.isEmpty()) return;
         int newSize = size - 1;
 
-        this.stack[newSize] = null;
+//        this.stack[newSize] = null;
 //        UnsafeUtils.setArrayEl(this.stack, newSize, null);
 //        this.index = newSize - 1;
         this.size = newSize;
