@@ -15,10 +15,10 @@ So I transformed the Stack into an interface at [`src/main/java/stack/Stack.java
 
 ## Results
 Initially, the ArrayStack implementation has shown to be slower in all regards:
-1. [Pushing](src/jmh/java/benchmarks/SpecializedStackPushBenchmarks.java)
-2. [Popping](src/jmh/java/benchmarks/SpecializedStackPopBenchmarks.java)
-3. [Retrieving top element](src/jmh/java/benchmarks/SpecializedStackTopBenchmarks.java)
-4. [Combined benchmark that tests all of those a somewhat realistic scenario](src/jmh/java/benchmarks/CommonStackBenchmarks.java)
+1. [Pushing](src/jmh/java/benchmarks/macro/SpecializedStackPushBenchmarks.java)
+2. [Popping](src/jmh/java/benchmarks/macro/SpecializedStackPopBenchmarks.java)
+3. [Retrieving top element](src/jmh/java/benchmarks/macro/SpecializedStackTopBenchmarks.java)
+4. [Combined benchmark that tests all of those a somewhat realistic scenario](src/jmh/java/benchmarks/macro/CommonStackBenchmarks.java)
 
 After careful profiling and benchmarking, I have managed to optimize the implementation using Unsafe, reducing the margin by which the two implementations differ in performance and making the combined benchmark (number 4) perform better on the array backed implementation
 
